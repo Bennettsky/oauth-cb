@@ -17,7 +17,7 @@
 | 项目 | 泰国 B端客户 / 便利店等 空调云云对接 |
 | 应用 | 商用空调 |
 | SystemID | SV-********-0000 |
-| 平台 | 企业云端开放平台（openservice.haigeek.com） |
+| 平台 | 企业云端开放平台（openservice.h*****k.com） |
 
 ## 回调地址
 https://bennettsky.github.io/oauth-cb/
