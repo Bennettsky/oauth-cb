@@ -1,2 +1,22 @@
-# haier-oauth
-OAuth callback page for Haier Smart Home cloud-to-cloud integration (Thailand 7-11 AC project). Receives ?code= from Haier authorization redirect and displays it for manual token exchange. Testing only, not for production use. 海尔云云对接 OAuth 授权回调页（泰国 7-11 门店空调项目）。 接收海尔授权跳转回的 code 并显示，用于兑换 accessToken。仅限联调测试，非生产使用。
+# 海尔云云对接 · OAuth 授权回调页
+
+## 这个仓库是干什么的
+
+接收海尔智家开放平台 OAuth 授权完成后的浏览器跳转，
+从 URL 里取出 `code` 并显示出来，供手工复制去兑换 accessToken。
+
+## 为什么需要它
+
+海尔要求回调地址必须"完整、可外网访问"，`http://127.0.0.1` 不满足要求。
+本页面是纯静态页，不需要后端，托管在 GitHub Pages 就能得到一个公网 HTTPS 地址。
+
+## 关联项目
+
+| 项目 | 内容 |
+|---|---|
+| 项目 | 泰国 CP 集团 / 7-11 门店空调云云对接 |
+| 应用 | 711商用空调 |
+| SystemID | SV-ISD554949SYKD-0000 |
+| 平台 | 海尔智家开放平台（openservice.haigeek.com） |
+
+## 回调地址
