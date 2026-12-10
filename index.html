@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>OAuth Callback</title></head>
+<body style="font-family:sans-serif;padding:40px;max-width:800px">
+  <h2>授权回调</h2>
+  <p>code：</p>
+  <textarea id="code" style="width:100%;height:120px;font-size:16px;padding:8px" readonly></textarea>
+  <p>state：<span id="state"></span></p>
+  <p style="color:#888">复制上方 code，本地运行 exchange_token_v2.py 兑换</p>
+  <script>
+    const p = new URLSearchParams(location.search);
+    document.getElementById('code').value = p.get('code') || '(未获取到 code)';
+    document.getElementById('state').textContent = p.get('state') || '';
+  </script>
+</body>
+</html>
