@@ -3,14 +3,24 @@
 <head><meta charset="utf-8"><title>OAuth Callback</title></head>
 <body style="font-family:sans-serif;padding:40px;max-width:800px">
   <h2>授权回调</h2>
-  <p>code：</p>
-  <textarea id="code" style="width:100%;height:120px;font-size:16px;padding:8px" readonly></textarea>
-  <p>state：<span id="state"></span></p>
-  <p style="color:#888">复制上方 code，本地运行 exchange_token_v2.py 兑换</p>
+  <p id="msg" style="color:#0066cc;font-weight:bold">正在处理…</p>
+  <p style="color:#888;font-size:13px">若下方有 code，说明已收到授权码（本地程序未运行时，可手工复制）</p>
+  <textarea id="code" style="width:100%;height:100px;font-size:15px;padding:8px" readonly></textarea>
   <script>
     const p = new URLSearchParams(location.search);
-    document.getElementById('code').value = p.get('code') || '(未获取到 code)';
-    document.getElementById('state').textContent = p.get('state') || '';
+    const code = p.get('code') || '';
+    const state = p.get('state') || '';
+    document.getElementById('code').value = code || '(未获取到 code)';
+
+    if (code) {
+      document.getElementById('msg').textContent = '正在转发到本地程序…';
+      setTimeout(function () {
+        location.href = 'http://127.0.0.1:8099/callback?code='
+          + encodeURIComponent(code) + '&state=' + encodeURIComponent(state);
+      }, 800);
+    } else {
+      document.getElementById('msg').textContent = '未获取到 code';
+    }
   </script>
 </body>
 </html>
